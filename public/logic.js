@@ -37,7 +37,7 @@
   function montarCardapio() {
     const base = INGREDIENTES.xis;
     const PASTEL = ['Carne', 'Frango', 'Calabresa', 'Queijo', 'Estrogonofe'];
-    const CAPETA = ['Maracujá', 'Chocolate', 'Açaí', 'Pistache'];
+    const CAPETA = ['Morango', 'Chocolate', 'Abacaxi', 'Pistache'];
     const ADICIONAL = ['Bife', 'Frango', 'Peixe', 'Chuleta'];
     const it = (id, nome, cat, cozinha, ing = [], sab = []) => ({ id, nome, cat, preco: 0, cozinha, ativo: true, ing: ing.slice(), sab: sab.slice() });
     return [
@@ -98,7 +98,7 @@
 
   // Versão do cardápio de fábrica. Ao subir, atualizarCardapio() ajusta o cardápio já em uso
   // sem apagar preços nem itens que o caixa cadastrou.
-  const CARDAPIO_V = 13;
+  const CARDAPIO_V = 14;
 
   // O que vai em cada lanche (vira os botões de "tirar ingrediente"). O pão não entra, porque não se tira.
   const INGREDIENTES = (() => {
@@ -240,6 +240,10 @@
     if (de < 13) {
       // Sabores do capeta conforme a folha do Jean: maracujá, chocolate, açaí e pistache
       ['capeta-m', 'capeta-g'].forEach((id) => { const m = acha(id); if (m) m.sab = ['Maracujá', 'Chocolate', 'Açaí', 'Pistache']; });
+    }
+    if (de < 14) {
+      // Sabores do capeta corrigidos: morango, chocolate, abacaxi e pistache
+      ['capeta-m', 'capeta-g'].forEach((id) => { const m = acha(id); if (m) m.sab = ['Morango', 'Chocolate', 'Abacaxi', 'Pistache']; });
     }
     s.menuV = CARDAPIO_V;
     s.v = (s.v || 0) + 1;
